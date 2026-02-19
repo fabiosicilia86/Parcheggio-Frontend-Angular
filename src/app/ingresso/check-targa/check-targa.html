@@ -1,0 +1,12 @@
+<div class="container">
+    <form style="margin-top:100px;" [formGroup]="form" (ngSubmit)="submit()">
+        <h3 style="margin-bottom:20px;">Inserisci la Targa del Veicolo</h3>
+        <mat-form-field class="full-width">
+            <mat-label>Targa</mat-label>
+            <input matInput type="text" formControlName="targa">
+        </mat-form-field>
+        <div style="margin-top:50px;text-align:center;">
+            <button matButton="filled" [disabled]="form.invalid">Avanti</button>
+        </div>
+    </form>
+</div>

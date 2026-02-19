@@ -1,0 +1,46 @@
+<h1 style="display:flex;align-items: center;">
+  <div>Mostra Tipologia Veicoli</div>
+  @if(showSpinner == true) {
+    <div style="margin-left:20px;"><mat-spinner [diameter]="30"></mat-spinner></div>
+  }
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/dashboard']">Dashboard</a></li>
+    <li class="breadcrumb-item"><a [routerLink]="['/tipologie-veicoli']">Lista Tipologie Veicoli</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Mostra Tipologia Veicoli</li>
+  </ol>
+</nav>
+
+<div class="row">
+    <div class="col-12 col-sm-12 col-md-4 margin-bottom-15">
+        <label>Nome Tipologia</label>
+        <div class="data-value">{{ tipologia.nome }}</div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-4 margin-bottom-15">
+        <label>Prezzo Orario</label>
+        <div class="data-value">€ {{ tipologia.prezzo_orario }}</div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-4 margin-bottom-15">
+        <label>Prezzo Giornaliero</label>
+        <div class="data-value">€ {{ tipologia.prezzo_giornaliero }}</div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-4 margin-bottom-15">
+        <label>Posti Disponibili</label>
+        <div class="data-value">{{ tipologia.posti_disponibili }}</div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-4 margin-bottom-15">
+        <label>Ha Targa?</label>
+        <div class="data-value">
+            @if(tipologia.has_targa == true) {
+                Si
+            }
+            @else {
+                No
+            }
+        </div>
+    </div>
+</div>
+<div style="margin-top:50px;">
+  <button matButton="filled" [routerLink]="['/tipologie-veicoli/modifica/', tipologia.id]">Modifica Tipologia</button>
+</div>

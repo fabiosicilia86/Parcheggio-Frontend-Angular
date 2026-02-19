@@ -1,0 +1,38 @@
+<div class="container">
+    <form style="margin-top:100px;" [formGroup]="form" (ngSubmit)="submit()">
+        <h3 style="margin-bottom:20px;">Riepilogo</h3>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-6 margin-bottom-15">
+                <label>Targa:</label>
+                <div class="data-value">{{ ingressoService.targa }}</div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 margin-bottom-15">
+                <label>Tipologia Veicolo:</label>
+                <div class="data-value">{{ ingressoService.veicolo.tipologia.nome }}</div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 margin-bottom-15">
+                <label>Prezzo Orario:</label>
+                <div class="data-value">€ {{ ingressoService.veicolo.tipologia.prezzo_orario }}</div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-6 margin-bottom-15">
+                <label>Prezzo Giornaliero:</label>
+                <div class="data-value">€ {{ ingressoService.veicolo.tipologia.prezzo_giornaliero }}</div>
+            </div>
+        </div>
+        <div class="mb-3" style="margin-top:50px;">
+            <label for="data_ingresso" class="form-label">Data Ingresso</label>
+            <input type="datetime-local" class="form-control" id="data_ingresso" formControlName="data_ingresso">
+        </div>
+        <mat-form-field style="width:100%;">
+            <mat-label>Tipologia di Pagamento</mat-label>
+            <mat-select formControlName="tipologia_tariffa">
+                <mat-option value="ore">Pagamento ad Ore</mat-option>
+                <mat-option value="giorni">Pagamento a Giorni</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div style="margin-top:50px;text-align:center;">     
+            <button type="button" matButton (click)="ingressoService.step='checkTarga'">Indietro</button>
+            <button matButton="filled" [disabled]="form.invalid">Avanti</button>
+        </div>
+    </form>
+</div>

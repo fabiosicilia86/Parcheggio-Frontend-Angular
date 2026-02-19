@@ -1,0 +1,19 @@
+<h1 style="display:flex;align-items: center;">
+  <div>Registra Nuovo Ingresso</div>
+</h1>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/dashboard']">Dashboard</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Nuovo Ingresso</li>
+  </ol>
+</nav>
+
+@if(ingressoService.step == "checkTarga") {
+    <app-check-targa-ingresso></app-check-targa-ingresso>
+}
+@if(ingressoService.step == "nuovoVeicolo") {
+    <app-nuovo-veicolo-ingresso></app-nuovo-veicolo-ingresso>
+}
+@if(ingressoService.step == "riepilogo") {
+    <app-riepilogo-veicolo-ingresso></app-riepilogo-veicolo-ingresso>
+}

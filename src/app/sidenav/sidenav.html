@@ -1,0 +1,25 @@
+
+  <div class="example-container" [class.example-is-mobile]="isMobile()">
+    <mat-toolbar class="example-toolbar" style="background-color: black;color:white;">
+      <button matIconButton (click)="snav.toggle()"><mat-icon style="color:white;">menu</mat-icon></button>
+      <h1 class="example-app-name">Parcheggio</h1>
+    </mat-toolbar>
+
+    <mat-sidenav-container class="example-sidenav-container"
+                          [style.marginTop.px]="isMobile() ? 56 : 0">
+      <mat-sidenav #snav [mode]="isMobile() ? 'over' : 'side'"
+                  [fixedInViewport]="isMobile()" fixedTopGap="56" style="background-color: #1469C0;color:white;">
+        <mat-nav-list>
+          @for (nav of elementiNav; track nav) {
+            <a mat-list-item [routerLink]="[nav.link]" style="color:white !important;">{{ nav.nome }}</a>
+          }
+        </mat-nav-list>
+      </mat-sidenav>
+
+      <mat-sidenav-content style="background-color: white;">
+        <div style="padding:15px;">
+            <router-outlet />
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>

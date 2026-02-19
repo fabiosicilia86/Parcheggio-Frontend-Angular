@@ -1,0 +1,49 @@
+<h1 style="display:flex;align-items: center;">
+  <div>Modifica Tipologia Veicoli</div>
+  @if(showSpinner == true) {
+    <div style="margin-left:20px;"><mat-spinner [diameter]="30"></mat-spinner></div>
+  }
+</h1>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a [routerLink]="['/dashboard']">Dashboard</a></li>
+    <li class="breadcrumb-item"><a [routerLink]="['/tipologie-veicoli']">Lista Tipologie Veicoli</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Modifica Tipologia Veicoli</li>
+  </ol>
+</nav>
+
+<form [formGroup]="tipologiaForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-4">
+            <mat-form-field class="full-width" style="width: 100%;">
+                <mat-label>Nome Tipologia</mat-label>
+                <input type="text" matInput formControlName="nome">
+            </mat-form-field>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4">           
+            <mat-form-field class="full-width" style="width: 100%;">
+                <mat-label>Prezzo Orario</mat-label>
+                <input type="number" matInput formControlName="prezzo_orario">
+                <mat-icon aria-hidden="false" fontIcon="euro" matSuffix></mat-icon>
+            </mat-form-field>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4">           
+            <mat-form-field class="full-width" style="width: 100%;">
+                <mat-label>Prezzo Giornaliero</mat-label>
+                <input type="number" matInput formControlName="prezzo_giornaliero">
+                <mat-icon aria-hidden="false" fontIcon="euro" matSuffix></mat-icon>
+            </mat-form-field>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4">           
+            <mat-form-field class="full-width" style="width: 100%;">
+                <mat-label>Posti disponibili in parcheggio</mat-label>
+                <input type="number" matInput formControlName="posti_disponibili">
+            </mat-form-field>
+        </div>
+        <div class="col-12 col-sm-12 col-md-4">
+            <mat-checkbox formControlName="has_targa">Ha Targa?</mat-checkbox>
+        </div>
+    </div>
+    <button type="submit" matButton="filled" [disabled]="tipologiaForm.invalid">Modifica</button>
+</form>

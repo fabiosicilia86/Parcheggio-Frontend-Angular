@@ -1,0 +1,19 @@
+<div class="container">
+    <form style="margin-top:100px;" [formGroup]="form" (ngSubmit)="submit()">
+        <h3 style="margin-bottom:20px;">Il Veicolo con targa 
+            "<span style="font-weight:bold;">{{ ingressoService.targa }}</span>" non esiste nel nostro database: crealo
+        </h3>
+        <mat-form-field style="width:100%;">
+            <mat-label>Seleziona la Tipologia del Veicolo</mat-label>
+            <mat-select formControlName="tipologia_id">
+                @for (tipologia of tipologieVeicoli; track tipologia) {
+                <mat-option [value]="tipologia.id">{{ tipologia.nome }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+        <div style="margin-top:50px;text-align:center;">     
+            <button type="button" matButton (click)="ingressoService.step='checkTarga'">Indietro</button>
+            <button matButton="filled" [disabled]="form.invalid">Avanti</button>
+        </div>
+    </form>
+</div>

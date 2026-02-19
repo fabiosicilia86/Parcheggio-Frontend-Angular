@@ -1,0 +1,22 @@
+<div class="container">
+    <form style="margin-top:200px;" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <h3 style="text-align:center;margin-bottom:50px;">Login Parcheggio</h3>
+        <div class="row">
+            <div class="col-12 col-sm-12 col-md-4"></div>
+            <div class="col-12 col-sm-12 col-md-4">          
+                <mat-form-field style="width:100%;">
+                    <mat-label>Email</mat-label>
+                    <input matInput type="email" placeholder="Email" formControlName="email">
+                </mat-form-field>    
+                <mat-form-field style="width:100%;">
+                    <mat-label>Password</mat-label>
+                    <input matInput placeholder="Password" type="password" formControlName="password">
+                </mat-form-field>
+                <div style="margin-top:50px;text-align:center;">
+                    <button matButton="filled" [disabled]="loginForm.invalid">Invia</button>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-md-4"></div>
+        </div>
+    </form>
+</div>
