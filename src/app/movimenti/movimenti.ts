@@ -18,6 +18,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogActions, MatDialogClose, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatSelectModule} from '@angular/material/select';
 
 export interface MovimentoData {
   /*id: number;
@@ -46,7 +47,7 @@ export interface Tipologia {
   selector: 'app-movimenti',
   imports: [MatFormFieldModule, MatInputModule, MatTableModule, MatSortModule, MatPaginatorModule,
      MatIconModule, MatMenuModule, MatButtonModule, MatProgressSpinnerModule, RouterLink, CommonModule, MatCardModule, 
-    ReactiveFormsModule],
+    ReactiveFormsModule, MatSelectModule, FormsModule],
   templateUrl: './movimenti.html',
   styleUrl: './movimenti.css',
 })
@@ -57,9 +58,15 @@ export class Movimenti {
   filtriDate: FormGroup;
   dialog = inject(MatDialog);
 
+  altriFiltri = {
+    veicoliInParcheggio: '-1',
+    ingressiPagati: '-1'
+  }
+
   displayedColumns: string[] = ['id', 'targa', 'nome_tipologia', 'data_ingresso', 'data_uscita', 'tipologia_tariffa', 'prezzo_pagato',
      'prezzo_tipologia_tariffa', 'pagato', 'menu'
   ];
+  movimentiServer: any;
   dataSourceMovimenti!: MatTableDataSource<MovimentoData>;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -72,6 +79,14 @@ export class Movimenti {
       console.log(result);
       if(result !== undefined) {
         this.dataSourceMovimenti.data.forEach((element: any) => {
+          if(result.id == element.id) {
+            element.pagato = result.pagato;
+            element.data_uscita = result.data_uscita;
+            element.prezzo_pagato = result.prezzo;
+            this.ref.markForCheck();
+          }
+        });
+        this.movimentiServer.forEach((element: any) => {
           if(result.id == element.id) {
             element.pagato = result.pagato;
             element.data_uscita = result.data_uscita;
@@ -121,6 +136,7 @@ export class Movimenti {
       next: (data: any) => { 
         //this.utilsService.showLoading = false;
         //console.log(data);
+        this.movimentiServer = data;
         this.dataSourceMovimenti = new MatTableDataSource(data);
         this.dataSourceMovimenti.paginator = this.paginator;
         this.dataSourceMovimenti.sort = this.sort;
@@ -164,6 +180,49 @@ export class Movimenti {
       this.dataSourceMovimenti.paginator.firstPage();
     }
   }
+
+  filtraVeicoliClient() {
+    console.log("entrato");
+    let filtrati = this.movimentiServer.filter((movimento: any) => {
+
+      let visualizzaVeicolo = true;
+      let visualizzaPagato = true;
+
+      if(this.altriFiltri.ingressiPagati != '-1' || this.altriFiltri.veicoliInParcheggio != '-1') {
+        if(this.altriFiltri.ingressiPagati != '-1') {
+          let pagato = (this.altriFiltri.ingressiPagati == 'pagati') ? true : false;
+          if(movimento.pagato != pagato) {
+            visualizzaVeicolo = false;
+          }
+        }
+        if(this.altriFiltri.veicoliInParcheggio != '-1') {
+          let inParcheggio = (this.altriFiltri.veicoliInParcheggio == 'parcheggio') ? true : false;
+          if(inParcheggio == true) {
+            if(movimento.data_uscita != null) {
+              visualizzaPagato = false;
+            }
+          }
+          if(inParcheggio == false) {
+            if(movimento.data_uscita == null) {              
+              visualizzaPagato = false;
+            }
+          }
+        }
+      }
+    
+      if(visualizzaVeicolo == true && visualizzaPagato == true) {
+        return movimento;
+      }
+    });
+    this.dataSourceMovimenti = new MatTableDataSource(filtrati);
+    this.dataSourceMovimenti.paginator = this.paginator;
+    this.dataSourceMovimenti.sort = this.sort;
+    this.dataSourceMovimenti.filterPredicate = (data: any, filter) => {
+      const dataStr = JSON.stringify(data).toLowerCase();
+      return dataStr.indexOf(filter) != -1; 
+    }
+  }
+
 }
 
 export interface DialogData {

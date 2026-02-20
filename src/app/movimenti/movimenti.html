@@ -13,26 +13,56 @@
 
 <form (submit)="getMovimenti()" [formGroup]="filtriDate" style="margin-bottom:50px;">
     <mat-card appearance="outlined">
-    <mat-card-header style="margin-bottom:20px;">
-        <mat-card-title>Filta per Date di Ingresso</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-        <div class="row">
-            <div class="col-12 col-sm-12 col-md-6">                
-                <label for="data_inizio" class="form-label">Data Inizio Ingresso</label>
-                <input type="datetime-local" class="form-control" id="data_inizio" formControlName="data_inizio">
-            </div>
-            <div class="col-12 col-sm-12 col-md-6">                
-                <label for="data_fine" class="form-label">Data Fine Ingresso</label>
-                <input type="datetime-local" class="form-control" id="data_fine" formControlName="data_fine">
-            </div>
-        </div>
-    </mat-card-content>
-    <mat-card-actions>
-        <button matButton>Filtra Date</button>
-    </mat-card-actions>
+      <mat-card-header style="margin-bottom:20px;">
+          <mat-card-title>Filta per Date di Ingresso</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+          <div class="row">
+              <div class="col-12 col-sm-12 col-md-6">                
+                  <label for="data_inizio" class="form-label">Data Inizio Ingresso</label>
+                  <input type="datetime-local" class="form-control" id="data_inizio" formControlName="data_inizio">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6">                
+                  <label for="data_fine" class="form-label">Data Fine Ingresso</label>
+                  <input type="datetime-local" class="form-control" id="data_fine" formControlName="data_fine">
+              </div>
+          </div>
+      </mat-card-content>
+      <mat-card-actions>
+          <button matButton>Filtra Date</button>
+      </mat-card-actions>
     </mat-card>
 </form>
+
+<mat-card appearance="outlined" style="margin-bottom:50px;">
+  <mat-card-header style="margin-bottom:20px;">
+      <mat-card-title>Altri Filtri</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+      <div class="row">
+          <div class="col-12 col-sm-12 col-md-6">                
+            <mat-form-field style="width:100%;">
+              <mat-label>Visualizza i Veicoli</mat-label>
+              <mat-select [(ngModel)]="altriFiltri.veicoliInParcheggio" (ngModelChange)="filtraVeicoliClient()">
+                  <mat-option value="-1">Tutti</mat-option>
+                  <mat-option value="parcheggio">Solo quelli in parcheggio</mat-option>
+                  <mat-option value="usciti">Solo quelli usciti</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-12 col-sm-12 col-md-6">                            
+            <mat-form-field style="width:100%;">
+              <mat-label>Visualizza Ingressi</mat-label>
+              <mat-select [(ngModel)]="altriFiltri.ingressiPagati" (ngModelChange)="filtraVeicoliClient()">
+                  <mat-option value="-1">Tutti</mat-option>
+                  <mat-option value="pagati">Solo quelli Pagati</mat-option>
+                  <mat-option value="non_pagati">Solo quelli non pagati</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+      </div>
+  </mat-card-content>
+</mat-card>
 
 <mat-form-field style="width:100%;">
   <mat-label>Cerca</mat-label>
