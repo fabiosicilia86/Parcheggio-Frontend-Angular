@@ -1,0 +1,24 @@
+<form (submit)="filtraDate()" [formGroup]="filtriDate" style="margin-bottom:50px;">
+    <mat-card appearance="outlined">
+      <mat-card-header style="margin-bottom:20px;">
+          <mat-card-title>Filta per Date di Ingresso</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+          <div class="row">
+              <div class="col-12 col-sm-12 col-md-6">                
+                  <label for="data_inizio" class="form-label">Data Inizio Ingresso</label>
+                  <input type="datetime-local" class="form-control" id="data_inizio" formControlName="data_inizio">
+              </div>
+              <div class="col-12 col-sm-12 col-md-6">                
+                  <label for="data_fine" class="form-label">Data Fine Ingresso</label>
+                  <input type="datetime-local" class="form-control" id="data_fine" formControlName="data_fine">
+              </div>
+          </div>
+      </mat-card-content>
+      <mat-card-actions>
+          <button matButton>Filtra Date</button>
+      </mat-card-actions>
+    </mat-card>
+</form>
+
+<div id="grafico" style="width:100%;height:500px;"></div>

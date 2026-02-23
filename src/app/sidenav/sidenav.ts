@@ -18,6 +18,10 @@ export class Sidenav implements OnDestroy {
 
   protected elementiNav = [
      {
+      nome: "Dashboard",
+      link: 'dashboard'
+     },
+     {
       nome: "Tipologie Veicoli",
       link: 'tipologie-veicoli'
      },

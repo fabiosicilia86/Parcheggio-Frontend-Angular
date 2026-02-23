@@ -94,6 +94,7 @@ export class Movimenti {
             this.ref.markForCheck();
           }
         });
+        this.filtraVeicoliClient();
       }
     });
   }
@@ -137,7 +138,8 @@ export class Movimenti {
         //this.utilsService.showLoading = false;
         //console.log(data);
         this.movimentiServer = data;
-        this.dataSourceMovimenti = new MatTableDataSource(data);
+        this.filtraVeicoliClient();
+        //this.dataSourceMovimenti = new MatTableDataSource(movimenti);
         this.dataSourceMovimenti.paginator = this.paginator;
         this.dataSourceMovimenti.sort = this.sort;
         this.showSpinner = false;
